@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد حنين ✨</title>
+    
+    <!-- Google Fonts for Elegant Arabic and Latin Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the Luxury Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Particle Background Canvas for Cinematic Effects -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Global Cinematic Ambient Lighting (Glow Overlays) -->
+    <div class="ambient-glow purple-glow"></div>
+    <div class="ambient-glow blue-glow"></div>
+    
+    <!-- Global Audio System controls (Volume & Mute) -->
+    <div class="audio-control-panel">
+        <button id="mute-btn" class="icon-btn" aria-label="كتم الصوت">
+            <!-- Unmuted Speaker Icon SVG -->
+            <svg id="volume-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+        </button>
+        <div class="volume-slider-container">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5" aria-label="مستوى الصوت">
+        </div>
+    </div>
+
+    <!-- 1. LOADING SCREEN (Victorian Gold Loader - Basrawi text) -->
+    <div id="loading-screen" class="active">
+        <div class="loader-content">
+            <div class="victorian-crown">👑</div>
+            <div class="loader-spinner"></div>
+            <h1 class="loader-title">كاعدين نحضرلج مفاجأة ملكية تخبل... ثواني بس ✨</h1>
+            <p class="loader-sub">انتظرينا شوية حنين ✨</p>
+        </div>
+    </div>
+
+    <!-- MAIN SCENE CONTAINER -->
+    <main id="app-container">
+
+        <!-- ==========================================
+             2. OPENING GATE SCENE (Date Verification - Basrawi)
+             ========================================== -->
+        <section id="scene-gate" class="scene active">
+            <div class="glass-card gate-card">
+                <div class="victorian-border"></div>
+                <h1 class="glow-text title-handwriting scale-up-anim">عيد ميلاد سعيد حنين ❤️</h1>
+                <p class="subtitle">هلا بيج أختنا حنين بعالمج الخاص ✨</p>
+                
+                <div class="birthday-form">
+                    <label for="birthdate-input" class="form-label">اكتبي تاريخ ميلادج حتى تفتح البوبة السحرية:</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="birthdate-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+                        <span class="format-hint">اليوم/الشهر/السنة (مثلاً: 14/06/2006)</span>
+                    </div>
+                    
+                    <button id="gate-submit-btn" class="premium-btn">
+                        <span>افتحي البوابة يا حلوة ✨</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    
+                    <!-- Error prompt container -->
+                    <div id="gate-error" class="error-message"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. WISH SCENE (Close Eyes & Make a Wish - Basrawi)
+             ========================================== -->
+        <section id="scene-wish" class="scene">
+            <div class="wish-content text-center">
+                <h2 class="wish-title handwriting-large glow-text-gold">غمضي عيونج وتمني أمنية حلوة من كل قلبج ✨</h2>
+                <p class="wish-sub">ومن تخلصين وتصيرين جاهزة تشوفين السحر، دوسي الزر جوة...</p>
+                <button id="wish-btn" class="premium-btn gold-btn">
+                    <span>تمنيت أمنية حنين 💫</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. MAIN BIRTHDAY SCENE (Victorian Cake & Candles - Basrawi)
+             ========================================== -->
+        <section id="scene-cake" class="scene">
+            <div class="scene-header">
+                <h2 class="glowing-h2">انفخي الشموع شمعة شمعة حنين 🎂</h2>
+                <p class="sub-instructions">دوسي على كل شمعة حتى تطفي وتتمنين أمنية جديدة</p>
+            </div>
+
+            <!-- Giant Victorian Birthday Cake Container -->
+            <div class="cake-wrapper">
+                <div class="cake-stand"></div>
+                
+                <!-- The Cake itself (Victorian Gothic/Luxury style in CSS/SVG) -->
+                <div class="victorian-cake">
+                    <!-- Top tier -->
+                    <div class="cake-tier tier-top">
+                        <div class="cream-drips"></div>
+                        <div class="victorian-ornaments"></div>
+                    </div>
+                    <!-- Bottom tier -->
+                    <div class="cake-tier tier-bottom">
+                        <div class="cream-drips"></div>
+                        <div class="victorian-ornaments"></div>
+                        <div class="cake-inscription">أختنا حنين 💖</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Candle Row (Positioned dynamically on top of the cake) -->
+                <div class="candles-container">
+                    <!-- Candle 1 -->
+                    <div class="candle active-candle" id="candle-1" data-index="1">
+                        <div class="flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-body"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                    <!-- Candle 2 -->
+                    <div class="candle active-candle" id="candle-2" data-index="2">
+                        <div class="flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-body"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                    <!-- Candle 3 -->
+                    <div class="candle active-candle" id="candle-3" data-index="3">
+                        <div class="flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-body"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                    <!-- Candle 4 -->
+                    <div class="candle active-candle" id="candle-4" data-index="4">
+                        <div class="flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-body"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                    <!-- Candle 5 -->
+                    <div class="candle active-candle" id="candle-5" data-index="5">
+                        <div class="flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-body"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating celebration status message -->
+            <div id="cake-status" class="status-reveal-msg"></div>
+        </section>
+
+        <!-- ==========================================
+             5. GIFT OPENING SCENE (Basrawi)
+             ========================================== -->
+        <section id="scene-gift" class="scene">
+            <div class="scene-header">
+                <h2 class="glowing-h2">انطفن كل الشموع ✨</h2>
+                <p class="sub-instructions">وهسة... طلعتلج هدية ملكية خاصة بس الج...</p>
+            </div>
+
+            <div class="gift-box-wrapper">
+                <div id="luxury-gift-box" class="gift-box">
+                    <div class="gift-lid">
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                        <div class="ribbon-bow"></div>
+                    </div>
+                    <div class="gift-body">
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                        <div class="gift-pattern"></div>
+                    </div>
+                    <div class="gift-glow-effect"></div>
+                </div>
+                <h3 class="gift-prompt text-center pulse-anim">دوسي على الهدية حتى تفتحيها حنين 🎁</h3>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. FINAL CINEMATIC ENDING (Basrawi messages injected via script.js)
+             ========================================== -->
+        <section id="scene-finale" class="scene">
+            <div class="grand-finale-wrapper">
+                
+                <!-- Floating scrolling messages of love -->
+                <div class="cinematic-scroller" id="scroller-container">
+                    <div class="scroll-item hidden-scroller" id="scroll-msg-1">كل عام وأنتِ بألف خير حنين ❤️</div>
+                    <div class="scroll-item hidden-scroller" id="scroll-msg-2">نتمنالج حياة مليانة فرح ونجاح وتوفيق</div>
+                    <div class="scroll-item hidden-scroller" id="scroll-msg-3">لأختنا حنين... تظلين دوم ضحكة وفرحة بيتنا ❤️</div>
+                    <div class="scroll-item hidden-scroller" id="scroll-msg-4">نحبج كلش هواي</div>
+                    <div class="scroll-item hidden-scroller" id="scroll-msg-5">من عائلتج الي تحبج</div>
+                </div>
+
+                <!-- The Final Glowing Reveal Title -->
+                <div class="final-reveal-box" id="final-reveal-box">
+                    <h1 class="grand-title-glow scaling-rainbow-glow">عيد ميلاد سعيد حنين ❤️</h1>
+                    <div class="heart-divider">💖</div>
+                    <div class="signature-block">
+                        <p class="love-note">مع كل الحب منّا:</p>
+                        <ul class="love-signatures">
+                            <li>بنين ❤️</li>
+                            <li>ياسمين ❤️</li>
+                            <li>يقين ❤️</li>
+                            <li>شيرين ❤️</li>
+                            <li>أكيو ❤️</li>
+                        </ul>
+                    </div>
+
+                    <button id="replay-btn" class="replay-btn-premium">
+                        <span>نعيد الاحتفال؟ 🔄</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- HTML5 Audio elements. Directed directly to the uploaded m4a file. -->
+    <audio id="audio-intro" src="music/If Life Had a Happy Ending.m4a" preload="auto" loop></audio>
+    <audio id="audio-birthday" src="music/If Life Had a Happy Ending.m4a" preload="auto" loop></audio>
+    <audio id="audio-ending" src="music/If Life Had a Happy Ending.m4a" preload="auto" loop></audio>
+
+    <!-- Custom JavaScript controller -->
+    <script src="script.js"></script>
+</body>
+</html>

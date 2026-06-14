@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   LUXURY VICTORIAN & CINEMATIC BIRTHDAY SITE STYLES (RTL COMPLIANT)
+   Main Colors: Deep Black (#000000), Royal Purple (#6A0DAD), Neon Blue (#00BFFF)
+   Accent: Metallic Gold (#D4AF37)
+   ========================================================================== */
+
+/* 1. Global Reset & Theme Configuration */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-black: #000000;
+    --royal-purple: #6A0DAD;
+    --royal-purple-glow: rgba(106, 13, 173, 0.6);
+    --neon-blue: #00BFFF;
+    --neon-blue-glow: rgba(0, 191, 255, 0.6);
+    --gold: #D4AF37;
+    --gold-glow: rgba(212, 175, 55, 0.6);
+    --glass-bg: rgba(15, 7, 25, 0.7);
+    --glass-border: rgba(106, 13, 173, 0.3);
+    --font-header: 'Cairo', 'Reem Kufi', sans-serif;
+    --font-body: 'Tajawal', sans-serif;
+    --font-cinzel: 'Cinzel', serif;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    background-color: #05010a; /* Dark outer canvas for desktop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+    width: 100%;
+    max-width: 430px; /* Force phone width */
+    height: 100%;
+    max-height: 932px; /* Prevent it from being too tall on huge monitors */
+    background-color: var(--bg-black);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow: hidden;
+    direction: rtl;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), 0 0 30px var(--royal-purple-glow);
+    border-left: 1px solid var(--glass-border);
+    border-right: 1px solid var(--glass-border);
+}
+
+/* 2. Interactive Backgrounds & Lighting */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Cinematic Ambient Light Overlay */
+.ambient-glow {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 2;
+    transition: all 2s ease-in-out;
+}
+
+.purple-glow {
+    top: -20%;
+    right: -10%;
+    background: radial-gradient(circle, var(--royal-purple) 0%, transparent 70%);
+    animation: floatingGlowPurple 15s infinite alternate ease-in-out;
+}
+
+.blue-glow {
+    bottom: -20%;
+    left: -10%;
+    background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);
+    animation: floatingGlowBlue 20s infinite alternate ease-in-out;
+}
+
+@keyframes floatingGlowPurple {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+    50% { transform: translate(-5%, 10%) scale(1.1); opacity: 0.35; }
+    100% { transform: translate(5%, -5%) scale(0.9); opacity: 0.2; }
+}
+
+@keyframes floatingGlowBlue {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    50% { transform: translate(10%, -5%) scale(0.8); opacity: 0.2; }
+    100% { transform: translate(-5%, 5%) scale(1.1); opacity: 0.4; }
+}
+
+/* 3. Universal Layout & Global Components */
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scene.active {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Glassmorphism Card (Victorian Scrollwork border) */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
+                0 0 30px var(--royal-purple-glow),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+    position: relative;
+    max-width: 550px;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Luxury Victorian Gold Filigree borders */
+.victorian-border {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    border: 2px double var(--gold);
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.victorian-border::before, .victorian-border::after {
+    content: "✿";
+    color: var(--gold);
+    position: absolute;
+    font-size: 20px;
+    text-shadow: 0 0 5px var(--gold);
+}
+
+.victorian-border::before { top: -14px; right: -8px; }
+.victorian-border::after { bottom: -14px; left: -8px; }
+
+/* Premium Glowing Buttons */
+.premium-btn {
+    background: linear-gradient(135deg, var(--royal-purple), #8B008B);
+    border: 1px solid var(--gold);
+    color: #ffffff;
+    font-family: var(--font-header);
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 12px 35px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 
+                0 0 15px var(--royal-purple-glow);
+    margin-top: 20px;
+    outline: none;
+}
+
+.premium-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.premium-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transition: all 0.6s ease;
+}
+
+.premium-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 
+                0 0 25px var(--neon-blue);
+    border-color: var(--neon-blue);
+}
+
+.premium-btn:hover::after {
+    left: 100%;
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, #8B6508, #D4AF37);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 
+                0 0 15px var(--gold-glow);
+}
+
+.gold-btn:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 
+                0 0 25px var(--gold);
+    border-color: #ffffff;
+}
+
+/* Global Audio Overlay */
+.audio-control-panel {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    background: rgba(10, 5, 20, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 8px 12px;
+    border-radius: 40px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.audio-control-panel:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--royal-purple-glow);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-btn:hover {
+    color: var(--neon-blue);
+}
+
+.volume-slider-container {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+}
+
+.audio-control-panel:hover .volume-slider-container {
+    width: 80px;
+    margin-right: 8px; /* In RTL, margin-right moves it away from the button to the left */
+}
+
+#volume-slider {
+    width: 70px;
+    height: 4px;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+/* 4. LOADING SCREEN STYLE */
+#loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-black);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease-out, visibility 1.5s;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.victorian-crown {
+    font-size: 50px;
+    animation: heartbeat 2s infinite ease-in-out;
+    margin-bottom: 20px;
+}
+
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px double transparent;
+    border-top: 3px double var(--gold);
+    border-bottom: 3px double var(--royal-purple);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    animation: spinLoader 2s linear infinite;
+}
+
+.loader-title {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--royal-purple-glow);
+}
+
+.loader-sub {
+    font-size: 0.95rem;
+    color: var(--gold);
+    opacity: 0.8;
+}
+
+@keyframes spinLoader {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); filter: drop-shadow(0 0 15px var(--gold)); }
+}
+
+
+/* ==========================================================================
+   SCENE SPECIFIC STYLES
+   ========================================================================== */
+
+/* Scene 2: Opening Gate Scene */
+.glow-text {
+    font-family: var(--font-header);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--royal-purple-glow),
+                 0 0 20px var(--royal-purple),
+                 0 0 30px var(--neon-blue);
+    margin-bottom: 10px;
+}
+
+.title-handwriting {
+    font-family: 'Reem Kufi', var(--font-header);
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 30px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.birthday-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-label {
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    color: #fff;
+    opacity: 0.95;
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 280px;
+}
+
+#birthdate-input {
+    width: 100%;
+    background: rgba(20, 10, 30, 0.8);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-family: var(--font-cinzel), var(--font-body);
+    font-size: 1.25rem;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 2px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#birthdate-input:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue-glow),
+                inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.format-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--neon-blue);
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+.error-message {
+    margin-top: 15px;
+    font-size: 1.05rem;
+    color: #ff3366;
+    min-height: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+}
+
+.shake-animation {
+    animation: shakeErr 0.5s ease-in-out;
+}
+
+@keyframes shakeErr {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-8px); }
+    30%, 60%, 90% { transform: translateX(8px); }
+}
+
+
+/* Scene 3: Make a Wish */
+.wish-content {
+    max-width: 700px;
+    padding: 30px;
+}
+
+.wish-title {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    animation: pulseGlowGold 3s infinite alternate ease-in-out;
+}
+
+.handwriting-large {
+    font-family: 'Reem Kufi', var(--font-header);
+    font-weight: 700;
+}
+
+.wish-sub {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 35px;
+}
+
+@keyframes pulseGlowGold {
+    0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2); }
+    100% { text-shadow: 0 0 20px var(--gold), 0 0 35px var(--gold), 0 0 50px #ffcc00; }
+}
+
+
+/* Scene 4: The Birthday Cake & Interactive Candles */
+.glowing-h2 {
+    font-family: var(--font-header);
+    font-size: 2.2rem;
+    color: #ffffff;
+    text-shadow: 0 0 12px var(--neon-blue-glow);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.sub-instructions {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.cake-wrapper {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cake-stand {
+    width: 320px;
+    height: 16px;
+    background: linear-gradient(to bottom, #d4af37 0%, #aa7c11 50%, #5a450c 100%);
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+.cake-stand::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 100px;
+    width: 120px;
+    height: 15px;
+    background: linear-gradient(to right, #5a450c, #d4af37, #5a450c);
+    border-radius: 0 0 8px 8px;
+}
+
+.victorian-cake {
+    position: relative;
+    width: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 9;
+}
+
+.cake-tier {
+    width: 100%;
+    background: linear-gradient(135deg, #2b033a, #10021c);
+    border: 2px solid var(--royal-purple);
+    box-shadow: inset 0 0 20px rgba(106, 13, 173, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.tier-bottom {
+    height: 110px;
+    border-radius: 12px 12px 0 0;
+    width: 270px;
+    z-index: 8;
+}
+
+.tier-top {
+    height: 80px;
+    border-radius: 10px 10px 0 0;
+    width: 200px;
+    bottom: -2px; /* overlap slightly */
+    z-index: 9;
+}
+
+/* Luxury cream drips on cake */
+.cream-drips {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #00BFFF; /* Neon Blue cream */
+    box-shadow: 0 2px 10px var(--neon-blue);
+    border-radius: 0 0 6px 6px;
+}
+
+.cream-drips::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 12px;
+    background: radial-gradient(circle, #00BFFF 60%, transparent 62%);
+    background-size: 15px 30px;
+    background-position: 0px -15px;
+    top: 10px;
+}
+
+/* Gold scroll ornaments on cake tiers */
+.victorian-ornaments {
+    position: absolute;
+    width: 80%;
+    height: 10px;
+    border-bottom: 1px dashed var(--gold);
+    top: 40%;
+    left: 10%;
+    opacity: 0.6;
+}
+
+.cake-inscription {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Reem Kufi', var(--font-header);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+}
+
+/* Interactive Candles Placement */
+.candles-container {
+    position: absolute;
+    width: 170px;
+    height: 90px;
+    top: 120px; /* Sitting on top tier */
+    z-index: 12;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.candle {
+    width: 10px;
+    height: 45px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Offset heights slightly to look organic on top of the round tier */
+#candle-1 { transform: translateY(8px); }
+#candle-2 { transform: translateY(2px); }
+#candle-3 { transform: translateY(0px); }
+#candle-4 { transform: translateY(2px); }
+#candle-5 { transform: translateY(8px); }
+
+.candle:hover {
+    transform: scale(1.1) !important;
+}
+
+.candle-body {
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--gold),
+        var(--gold) 4px,
+        var(--royal-purple) 4px,
+        var(--royal-purple) 8px
+    );
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.candle-wick {
+    width: 2px;
+    height: 8px;
+    background: #444;
+    position: absolute;
+    top: -8px;
+    left: 4px;
+}
+
+/* Candle flame */
+.flame {
+    width: 12px;
+    height: 24px;
+    background: radial-gradient(circle at bottom, #fff 10%, #ffcc00 40%, #ff6600 70%, transparent 90%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -30px;
+    left: -1px;
+    animation: flickerFlame 0.15s infinite alternate ease-in-out;
+    transform-origin: bottom center;
+    box-shadow: 0 0 10px #ff6600, 0 0 20px #ffcc00, 0 0 30px rgba(255,204,0,0.4);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+@keyframes flickerFlame {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.06) rotate(1.5deg); }
+}
+
+/* Candle Smoke on extinguish */
+.candle-smoke {
+    position: absolute;
+    width: 6px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(200, 200, 200, 0.4) 0%, rgba(200,200,200,0) 70%);
+    top: -25px;
+    left: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0) scale(1);
+}
+
+.candle.extinguished .flame {
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.candle.extinguished {
+    cursor: default;
+    pointer-events: none;
+}
+
+.candle.extinguished .candle-smoke {
+    animation: riseSmoke 1.5s forwards ease-out;
+}
+
+@keyframes riseSmoke {
+    0% { opacity: 0.8; transform: translateY(0) scale(1); filter: blur(0px); }
+    50% { opacity: 0.4; transform: translateY(-15px) scale(2) translateX(-5px); filter: blur(1px); }
+    100% { opacity: 0; transform: translateY(-30px) scale(3) translateX(-10px); filter: blur(3px); }
+}
+
+.status-reveal-msg {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+    min-height: 30px;
+    text-shadow: 0 0 10px var(--gold-glow);
+    text-align: center;
+}
+
+
+/* Scene 5: Luxury Gift Box Scene */
+.gift-box-wrapper {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift-box {
+    width: 170px;
+    height: 170px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.gift-box:hover {
+    transform: scale(1.05);
+    animation: wiggleBox 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes wiggleBox {
+    0% { transform: rotate(-3deg) scale(1.05); }
+    100% { transform: rotate(3deg) scale(1.05); }
+}
+
+.gift-lid {
+    width: 184px;
+    height: 35px;
+    background: linear-gradient(135deg, #8b008b, #4b0082);
+    border: 1px solid var(--royal-purple);
+    border-radius: 4px;
+    position: absolute;
+    top: -30px;
+    left: -7px;
+    z-index: 10;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-body {
+    width: 170px;
+    height: 140px;
+    background: linear-gradient(135deg, #5c005c, #2b004a);
+    border: 1px solid var(--royal-purple);
+    border-radius: 0 0 8px 8px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Ribbon graphics */
+.ribbon-vertical {
+    width: 32px;
+    height: 100%;
+    background: linear-gradient(to right, #b8860b, #d4af37, #b8860b);
+    position: absolute;
+    left: 69px;
+    top: 0;
+    box-shadow: 0 0 10px rgba(212,175,55,0.4);
+}
+
+.ribbon-horizontal {
+    width: 100%;
+    height: 32px;
+    background: linear-gradient(to bottom, #b8860b, #d4af37, #b8860b);
+    position: absolute;
+    top: 54px;
+    left: 0;
+    box-shadow: 0 0 10px rgba(212,175,55,0.4);
+}
+
+.gift-lid .ribbon-horizontal {
+    top: 1px;
+    height: 32px;
+}
+
+.ribbon-bow {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    top: -45px;
+    left: 55px;
+    z-index: 11;
+}
+
+.ribbon-bow::before, .ribbon-bow::after {
+    content: '';
+    width: 35px;
+    height: 35px;
+    border: 8px solid var(--gold);
+    border-radius: 50% 50% 0 50%;
+    position: absolute;
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.ribbon-bow::before {
+    transform: rotate(45deg);
+    left: 2px;
+}
+
+.ribbon-bow::after {
+    transform: rotate(-135deg) scaleX(-1);
+    right: 2px;
+}
+
+.gift-glow-effect {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.25) 0%, transparent 70%);
+    top: -40px;
+    left: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: pulsateGlow 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulsateGlow {
+    0% { transform: scale(0.9); opacity: 0.4; }
+    100% { transform: scale(1.15); opacity: 0.8; }
+}
+
+.gift-prompt {
+    font-size: 1.25rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue-glow);
+    margin-top: 25px;
+}
+
+/* Open gift animation triggers */
+.gift-box.opened .gift-lid {
+    transform: translateY(-120px) rotate(-25deg) scale(0.9);
+    opacity: 0;
+}
+
+.gift-box.opened {
+    transform: scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.8s ease-out;
+}
+
+
+
+
+/* Scene 7: Grand Finale Scene */
+.grand-finale-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cinematic text scroller */
+.cinematic-scroller {
+    position: absolute;
+    width: 100%;
+    max-width: 700px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    top: 15%;
+}
+
+.scroll-item {
+    font-family: 'Reem Kufi', var(--font-header);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 
+                 0 0 25px var(--royal-purple);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s ease;
+    position: absolute;
+}
+
+.scroll-item.show-scroller {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-item.fade-scroller {
+    opacity: 0;
+    transform: translateY(-30px);
+}
+
+/* Final Reveal Card */
+.final-reveal-box {
+    background: var(--glass-bg);
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    padding: 50px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
+                0 0 40px var(--gold-glow);
+    z-index: 10;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    margin-top: 100px;
+}
+
+.final-reveal-box.show-final {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.grand-title-glow {
+    font-family: 'Reem Kufi', var(--font-header);
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.scaling-rainbow-glow {
+    animation: goldRainbowGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes goldRainbowGlow {
+    0% { 
+        color: #ffffff;
+        text-shadow: 0 0 15px var(--gold), 0 0 30px #ffa500; 
+    }
+    50% { 
+        color: #fff9e6;
+        text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--royal-purple); 
+    }
+    100% { 
+        color: var(--gold);
+        text-shadow: 0 0 25px var(--gold), 0 0 50px #ffcc00; 
+    }
+}
+
+.heart-divider {
+    font-size: 35px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+.signature-block {
+    margin-bottom: 30px;
+}
+
+.love-note {
+    font-size: 1.25rem;
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+.love-signatures {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+    font-family: 'Reem Kufi', var(--font-header);
+    font-size: 1.35rem;
+    color: #ffffff;
+}
+
+.love-signatures li {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    white-space: nowrap;
+    animation: hoverSign 2s infinite alternate ease-in-out;
+}
+
+.love-signatures li:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes hoverSign {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-5px); color: var(--gold); }
+}
+
+.replay-btn-premium {
+    background: none;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-header);
+    font-size: 1.1rem;
+    padding: 10px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.replay-btn-premium:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 20px var(--gold);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   RESPONSIVENESS (MOBILE AND TABLET SIZES)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .grand-title-glow {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .glow-text {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .glass-card {
+        padding: 25px 15px;
+    }
+
+    .wish-title {
+        font-size: 2rem;
+    }
+
+    .cake-wrapper {
+        width: 290px;
+        height: 290px;
+    }
+
+    .cake-stand {
+        width: 250px;
+    }
+    
+    .cake-stand::after {
+        left: 75px;
+        width: 100px;
+    }
+
+    .victorian-cake {
+        width: 210px;
+    }
+
+    .tier-bottom {
+        width: 210px;
+        height: 85px;
+    }
+
+    .tier-top {
+        width: 150px;
+        height: 60px;
+    }
+
+    .candles-container {
+        width: 130px;
+        top: 100px;
+    }
+    
+    .candle {
+        height: 35px;
+        width: 8px;
+    }
+    
+    .flame {
+        width: 10px;
+        height: 20px;
+        top: -24px;
+    }
+
+    .final-reveal-box {
+        padding: 30px 15px;
+    }
+}
